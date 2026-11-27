@@ -98,6 +98,13 @@ const edition013: Edition = {
                     >
                         TODO
                     </FoundItem>
+                    {/* Libraries.dev: beta on-device React model that guesses if a user is frustrated, confused or lost from pointer, scroll and typing behaviour. */}
+                    <FoundItem
+                        url="https://libraries.dev/mood-recognition"
+                        title="Mood recognition"
+                    >
+                        TODO
+                    </FoundItem>
                 </FoundList>
             </Section>
             <Section>
