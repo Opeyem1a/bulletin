@@ -13,6 +13,8 @@
     --struck: #767c8b;
     /* The dot screen, pressed into paper. */
     --screen-opacity: 0.13;
+    /* The dust specks (see dust.tsx), in the ink colour. */
+    --dust-opacity: 0.45;
     --accent: #ff8787;
     /* The accent, see-through enough to read words over. */
     --accent-highlight: #ff878766;
@@ -40,6 +42,8 @@
         --button-text: #0c0c0d;
         /* Light dots on near-black read much louder, so back it right off. */
         --screen-opacity: 0.07;
+        /* Light specks on black are the film look, and carry further. */
+        --dust-opacity: 0.4;
     }
 }
 
@@ -85,6 +89,21 @@ body {
         transparent 2.6px
     );
     background-size: 6px 6px;
+}
+
+/*
+ * Dust specks over everything, drawn by dust.tsx. The canvas is the size of
+ * the viewport and stays put, so it never has to be redrawn on scroll.
+ */
+.dust {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    color: var(--ink);
+    opacity: var(--dust-opacity);
 }
 
 .page {

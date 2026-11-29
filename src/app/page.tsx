@@ -7,6 +7,7 @@ import {
     Squiggled,
     Struck,
 } from '@/app/(signup)/marks';
+import { Dust } from '@/app/(signup)/dust';
 import { SignupForm } from '@/app/(signup)/signup-form';
 import '@/app/(signup)/signup.css';
 
@@ -14,6 +15,7 @@ export default function SignupPage() {
     return (
         <main className="page">
             <ScribbleFilter />
+            <Dust />
             <div className="content">
                 <p className="paragraph">
                     <strong className="name">{NAME}</strong> is a letter I send{' '}
