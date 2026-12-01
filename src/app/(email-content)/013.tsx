@@ -105,6 +105,13 @@ const edition013: Edition = {
                     >
                         TODO
                     </FoundItem>
+                    {/* George Mack's essay: high agency as clear thinking, bias to action and disagreeability. */}
+                    <FoundItem
+                        url="https://www.highagency.com/"
+                        title="High Agency in 30 Minutes"
+                    >
+                        TODO
+                    </FoundItem>
                 </FoundList>
             </Section>
             <Section>
