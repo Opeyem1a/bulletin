@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { Caveat, Manrope } from 'next/font/google';
-import { NAME } from '@/app/(config)/constants';
+import { NAME, SITE_URL } from '@/app/(config)/constants';
 
 // Self-hosted at build, so the page makes no requests to Google.
 const manrope = Manrope({
@@ -16,6 +16,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: NAME,
     description:
         'A letter every so often about big thoughts and small cool things.',
