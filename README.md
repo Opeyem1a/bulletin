@@ -15,6 +15,33 @@ rendered to email HTML, then sent from Gmail with Apps Script.
 3. Preview with `yarn dev` and open http://localhost:3000/preview (or
    `/preview?edition=11`). It re-renders on save. The preview only runs locally.
 
+### Visual editor
+
+`yarn dev`, then open http://localhost:3000/editor (or `/editor?edition=11`).
+Write on the left; the preview on the right is the real email. Like `/preview`,
+it only runs locally.
+
+- **The .tsx file is the source of truth.** Every change is written to the
+  edition's file about half a second after you stop typing, formatted with
+  Prettier, with the component imports kept in step. Commit it as usual.
+- **Code and editor at once.** Edits you make to the file in your code editor
+  show up in the visual editor within a couple of seconds. If both change at the
+  same moment, the file wins and the editor keeps your version in a banner to
+  restore.
+- **Blocks:** type `/` for Paragraph, Heading, Aside, lists, Found list or item,
+  Question, Section or a TSX block. Paste a link into an empty found item to
+  fill in its url and title. ⌥↑/⌥↓ moves a block, ⌥⇧↑/⌥⇧↓ a section.
+- **Marks:** ⌘I `Em`, ⌘⇧X `Struck`, ⌘⇧H `Highlight`, ⌘K `Link`; inline `Aside`
+  from the toolbar.
+- **Anything else is TSX.** JSX the editor has no block for shows as a code
+  block and is written back exactly. `</> TSX` turns the block at the cursor
+  into code, and "Back to editor" turns it back.
+- **Empty blocks aren't written** to the file, so it type-checks while you type.
+
+To make a new component editable, add it to `src/app/editor/(lib)/model.ts` and
+give it a node or mark in `src/app/editor/(ui)/schema.ts`. Until then the editor
+shows it as a TSX block.
+
 ### Components
 
 | Component                              | Use                                                                                                                                                                |
